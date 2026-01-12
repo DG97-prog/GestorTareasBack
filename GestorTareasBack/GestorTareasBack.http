@@ -1,0 +1,6 @@
+@GestorTareasBack_HostAddress = http://localhost:5065
+
+GET {{GestorTareasBack_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
