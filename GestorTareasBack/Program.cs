@@ -1,3 +1,5 @@
+using GestorTareasBack.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestorTareasBack
 {
@@ -6,6 +8,13 @@ namespace GestorTareasBack
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            //Configurar el Entinty Framework
+
+            builder.Services.AddDbContext<GestionTareasDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("ConectionDb"));
+            });
 
             // Add services to the container.
 
